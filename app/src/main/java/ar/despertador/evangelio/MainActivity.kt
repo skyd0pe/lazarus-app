@@ -750,7 +750,7 @@ class MainActivity : Activity() {
         section(c, "Salida de emergencia")
         c.add(label(
             "Si el micrófono falla o tenés una urgencia: en la pantalla de la alarma, mantené apretado " +
-                "“Emergencia” durante 8 segundos.",
+                "“Emergencia” durante 15 segundos.",
             14f, p.muted
         ), 12)
         return c

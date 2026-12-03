@@ -149,7 +149,7 @@ class AlarmActivity : Activity(), RecognitionListener {
             root.addView(it, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         }
 
-        tvEmergency = label("Emergencia: mantené apretado acá 8 segundos", 12f, p.muted).apply {
+        tvEmergency = label("Emergencia: mantené apretado acá $EMERGENCY_SEC segundos", 12f, p.muted).apply {
             gravity = Gravity.CENTER
             setPadding(0, dp(10), 0, dp(4))
             setOnTouchListener(EmergencyHold())
@@ -614,12 +614,12 @@ class AlarmActivity : Activity(), RecognitionListener {
         super.onDestroy()
     }
 
-    /** Salida de emergencia: mantener apretado 8 segundos. */
+    /** Salida de emergencia: mantener apretado [EMERGENCY_SEC] segundos. */
     private inner class EmergencyHold : View.OnTouchListener {
         private var startAt = 0L
         private val step = object : Runnable {
             override fun run() {
-                val left = 8 - ((System.currentTimeMillis() - startAt) / 1000).toInt()
+                val left = EMERGENCY_SEC - ((System.currentTimeMillis() - startAt) / 1000).toInt()
                 if (left <= 0) {
                     stopListening()
                     AlarmService.stop(this@AlarmActivity)
@@ -640,7 +640,7 @@ class AlarmActivity : Activity(), RecognitionListener {
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     h.removeCallbacks(step)
-                    tvEmergency.text = "Emergencia: mantené apretado acá 8 segundos"
+                    tvEmergency.text = "Emergencia: mantené apretado acá $EMERGENCY_SEC segundos"
                     if (e.action == MotionEvent.ACTION_UP) v.performClick()
                 }
             }
@@ -648,3 +648,6 @@ class AlarmActivity : Activity(), RecognitionListener {
         }
     }
 }
+
+/** Segundos que hay que mantener apretado el botón de emergencia. */
+private const val EMERGENCY_SEC = 15
