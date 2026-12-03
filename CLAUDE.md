@@ -8,7 +8,7 @@ opciones reales, proponer y preguntar en vez de elegir por él.
 ## Decisiones de producto (ya tomadas)
 - Varias alarmas, con días de la semana por alarma (o una sola vez).
 - Volumen progresivo, tamaño de letra configurable con muestra.
-- **Sin posponer.** Botones de volumen y "atrás" no apagan; salida de emergencia = mantener apretado 8 s.
+- **Sin posponer.** Botones de volumen y "atrás" no apagan; salida de emergencia = mantener apretado 15 s.
 - Reconocimiento de voz contra el texto del día; se apaga al llegar al % de acierto fijado (80 % por defecto).
   Si hay silencio (30 s por defecto) o no llega al %, vuelve a sonar.
 - Foreground service para sonar y mantener la pantalla.

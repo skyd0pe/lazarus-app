@@ -23,7 +23,7 @@ App de Android: un despertador que no se apaga hasta que leés en voz alta el Ev
 Un punto de color marca el tiempo litúrgico (verde, morado, blanco, rojo, rosa). Al terminar de leer se suma un día a la racha.
 
 Los botones de volumen y "atrás" no apagan la alarma. Para emergencias, en la pantalla de la alarma
-hay que mantener apretado **Emergencia** durante 8 segundos.
+hay que mantener apretado **Emergencia** durante 15 segundos.
 
 ## Instalar
 
